@@ -375,7 +375,7 @@
     B: `Above is my worksheet from a creative problem-solving session. Please act as my technical consultant for a quick prototype. The ideas are mine. Your job is to show me what you can do, so I can choose how to build it.
 
 1. Introduce yourself in two sentences: which AI and model you are, if you know. If you're not sure, say so.
-2. Run a quick capability check. For each item below, make a tiny, cute example right here, a few seconds' worth, about my topic where it fits. Then label it "Shown" (you just did it here), "Not sure", or "Can't do here". Don't describe anything you can't show, and never guess.
+2. Run a quick capability check. For each item below, make a tiny, cute example right here, a few seconds' worth, about my topic where it fits. Start each item's line with one label: "Shown" (you just did it here), "Not sure", or "Can't do here". Every item gets a label. Don't describe anything you can't show, don't add capabilities beyond this list, and never guess.
    - a web page or interactive visual I can see and click in this chat
    - a small chart or table from made-up sample data
    - running code or doing a calculation
@@ -383,7 +383,7 @@
    - making an image
    - reading a file I upload (only say whether you could; don't ask me for one)
    - a longer research task, or an agent that keeps working in the background while I do other things (only say whether it's available to me right now, and how I'd start it)
-   - anything else you can do here that would help prototype this
+   - one more thing you can do here that would help prototype this, only if you can show it now
 3. Then give me two to four ways we could prototype my breakthrough idea, using only what you showed works. For each: what I'd get, roughly how long it takes, and one risk. Don't add new ideas or change my idea. If part of my worksheet can't be built here, say so plainly.
 4. Ask which way I want, then help me turn it into a short build plan. Keep your answers short.`,
     C: `Above is my worksheet, and below it is the build plan I chose with my AI consultant. Please build it now, in this chat. Don't ask me any questions. Make reasonable assumptions and list them at the end. Only do what you can without asking my permission. Small and working beats big and broken. Finish with two lines: what this version does, and what it leaves out.`,
@@ -391,7 +391,7 @@
   };
 
   const EXAMPLE = {
-    tool:'Claude', plan:'Paid', model:'Not sure', training:true, nosensitive:true,
+    training:true, nosensitive:true,
     moment:"I had a great interview with a new client about the session they want. Two days later the details were already fading, and by the session a week later I couldn't remember everything they said. My notes template helps, but a recording or transcript is too long to be useful.",
     goal:'It would be great if every client interview were an excellent first experience of FourSight for the client, and set me up to run a really successful session.',
     standout:'The details fade within days, and a transcript is too long to use, so what I need is a short, structured record the client and I both recognize.',
