@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Discovery Sprint worksheet · FourSight U</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Your worksheet for the FourSight AI Discovery Sprint. Everything you type stays in your browser.">
+<!-- [[ai gen]] 2026-12-09, Claude, for FourSight U on December 10. One self-contained file: no network requests, no tracking.
+     What people type is saved only in their own browser (localStorage) and leaves it only when they press a Copy button. -->
+<style>
+  :root {
+    --ink:#2f2f2f; --muted:#666; --soft:#8a8a8a; --rule:#e3e3e3; --bg:#f4f4f2; --card:#fff; --fill:#f7f7f5;
+    --blue:#06aed0; --orange:#ff7900; --green:#69be29; --pink:#f44358; --dark:#333;
+    --sans:'Museo Sans','MuseoSans_500','Helvetica Neue',Helvetica,Arial,sans-serif;
+    --head:'Museo','Museo 700','Helvetica Neue',Helvetica,Arial,sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:300 18px/1.6 var(--sans); }
+  .band { display:flex; height:6px; } .band i { flex:1; }
+  .band i:nth-child(1){background:var(--blue)} .band i:nth-child(2){background:var(--orange)}
+  .band i:nth-child(3){background:var(--green)} .band i:nth-child(4){background:var(--pink)}
+  .wrap { max-width:780px; margin:0 auto; padding:28px 20px 80px; }
+  header.top { padding:18px 0 8px; }
+  .topline { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .bold-toggle { padding:8px 14px; font-size:15px; display:inline-flex; gap:8px; align-items:center; }
+  .bold-toggle[aria-pressed=true] { background:var(--dark); color:#fff; border-color:var(--dark); }
+  body.bolder { font-weight:500; color:#1a1a1a; }
+  body.bolder input[type=text], body.bolder textarea, body.bolder select { font-weight:500; color:#111; border-color:#8f8f8a; background:#fff; }
+  body.bolder .hint, body.bolder .when, body.bolder .scale, body.bolder .settings, body.bolder .given ul, body.bolder .privacy, body.bolder .lede, body.bolder .eyebrow, body.bolder .path { font-weight:500; color:#262626; }
+  body.bolder .q > label, body.bolder .q > .lab, body.bolder .stem, body.bolder .given .lab { font-weight:700; color:#111; }
+  body.bolder ::placeholder { color:#5c5c58; }
+  body.bolder .mode, body.bolder .tag { color:#333; border-color:#777; }
+  body.bolder section.part { border:1px solid #bdbdb8; border-top-width:5px; border-top-color:var(--c, var(--rule)); }
+  .eyebrow { font:500 13px/1.4 var(--sans); letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
+  h1 { font:700 34px/1.2 var(--head); margin:0 0 12px; letter-spacing:-.3px; }
+  .lede { margin:0 0 14px; color:#444; }
+  .privacy { display:flex; gap:10px; align-items:flex-start; background:var(--card); border:1px solid var(--rule); border-radius:10px; padding:12px 16px; font-size:15px; line-height:1.5; color:#555; }
+  .privacy b { font-weight:600; color:var(--ink); }
+  .path { display:flex; flex-wrap:wrap; gap:6px; margin:18px 0 6px; padding:0; list-style:none; font-size:14px; color:var(--muted); }
+  .path li { background:var(--card); border:1px solid var(--rule); border-radius:999px; padding:4px 12px; }
+  .path a { color:inherit; text-decoration:none; }
+  .path li.s-c { border-left:5px solid var(--blue); } .path li.s-i { border-left:5px solid var(--orange); }
+  .path li.s-d { border-left:5px solid var(--green); } .path li.s-m { border-left:5px solid var(--pink); }
+  .stage { margin-left:auto; font:500 12px/1 var(--sans); letter-spacing:.8px; text-transform:uppercase; color:#fff; background:var(--c); border-radius:999px; padding:6px 10px; }
+  .mode { display:inline-block; font:500 11px/1 var(--sans); letter-spacing:.8px; text-transform:uppercase; color:var(--muted); border:1px solid #d6d6d2; border-radius:4px; padding:3px 6px; margin-left:8px; vertical-align:2px; }
+
+  section.part { background:var(--card); border-radius:14px; margin:22px 0; padding:26px 28px 24px; box-shadow:0 1px 0 rgba(0,0,0,.04); border-top:5px solid var(--c, var(--rule)); }
+  section.part > h2 { display:flex; align-items:center; gap:12px; font:700 24px/1.25 var(--head); margin:0 0 4px; }
+  .num { flex:none; display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--c, var(--dark)); color:#fff; font:700 16px/1 var(--head); }
+  .when { margin:0 0 18px 46px; font-size:15px; color:var(--muted); }
+  .q { margin:0 0 18px; }
+  .q > label, .q > .lab { display:block; font:500 16px/1.4 var(--sans); color:var(--ink); margin:0 0 6px; }
+  .hint { display:block; font-size:14px; line-height:1.45; color:var(--muted); margin:-2px 0 8px; }
+  input[type=text], textarea, select {
+    width:100%; font:300 17px/1.5 var(--sans); color:var(--ink); background:var(--fill);
+    border:1px solid #d6d6d2; border-radius:8px; padding:10px 12px; transition:border-color .15s, background .15s;
+  }
+  textarea { min-height:84px; resize:vertical; }
+  textarea.tall { min-height:130px; }
+  input:focus, textarea:focus, select:focus { outline:none; border-color:var(--blue); background:#fff; box-shadow:0 0 0 3px rgba(6,174,208,.18); }
+  ::placeholder { color:#a3a3a0; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chips label { display:inline-flex; align-items:center; gap:8px; border:1px solid #d6d6d2; background:var(--fill); border-radius:999px; padding:7px 14px; font-size:16px; cursor:pointer; }
+  .chips input { accent-color:var(--dark); width:18px; height:18px; margin:0; }
+  .chips label:has(input:checked) { border-color:var(--dark); background:#fff; font-weight:500; }
+  .check { display:flex; gap:10px; align-items:flex-start; font-size:16px; line-height:1.45; margin:0 0 10px; cursor:pointer; }
+  .check input { accent-color:var(--dark); width:20px; height:20px; margin:2px 0 0; flex:none; }
+  .settings { margin:4px 0 0 30px; padding:0; list-style:none; font-size:14px; color:var(--muted); line-height:1.5; }
+  .settings li { margin:0 0 4px; } .settings b { font-weight:600; color:#444; }
+
+  .given { background:var(--fill); border-radius:10px; padding:14px 18px 6px; margin:0 0 18px; }
+  .given .lab { font:500 15px/1.4 var(--sans); margin:0 0 6px; display:flex; justify-content:space-between; gap:10px; }
+  .given .tag { font-size:12px; letter-spacing:.6px; text-transform:uppercase; color:var(--soft); font-weight:500; white-space:nowrap; }
+  .given ul { margin:0 0 8px; padding-left:20px; font-size:15px; line-height:1.55; color:#4a4a4a; }
+  .given li { margin:0 0 5px; }
+
+  .hmi { display:grid; grid-template-columns:196px 1fr auto; gap:8px; align-items:center; margin:0 0 8px; }
+  .hmi[hidden] { display:none; }
+  .hmi select { width:100%; font-size:14px; padding:10px 6px; font-weight:500; text-overflow:ellipsis; }
+  .pick { position:relative; display:inline-grid; place-items:center; width:44px; height:44px; border:1px solid #d6d6d2; border-radius:50%; font-size:22px; line-height:1; cursor:pointer; background:#fff; color:#8a8a8a; }
+  .pick input { position:absolute; opacity:0; width:1px; height:1px; }
+  .pick .on { display:none; } .pick:has(input:checked) { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .pick:has(input:checked) .on { display:inline; } .pick:has(input:checked) .off { display:none; }
+  .pick:has(input:focus-visible) { outline:3px solid var(--blue); outline-offset:2px; }
+  .hmi:has(input[name=star]:checked) input[type=text], .hmi:has(input[name=star]:checked) select { border:2px solid var(--blue); background:#eaf7fb; font-weight:500; }
+  button.add { padding:8px 14px; font-size:15px; margin-top:4px; }
+  .chosen { margin:0; padding:12px 14px; border-radius:8px; background:var(--fill); font-size:16px; color:var(--muted); }
+  .chosen.set { color:var(--ink); background:#eaf7fb; border-left:4px solid var(--blue); }
+  .hmi .star { display:inline-flex; align-items:center; gap:6px; font-size:14px; color:var(--muted); cursor:pointer; white-space:nowrap; }
+  .hmi .star input { accent-color:var(--orange); width:18px; height:18px; margin:0; }
+  .stem { font-weight:500; font-size:16px; color:#555; margin-right:2px; }
+
+  .stop { margin:26px 0; background:var(--dark); color:#fff; border-radius:14px; padding:24px 28px; }
+  .stop h2 { font:700 22px/1.3 var(--head); margin:0 0 6px; }
+  .stop p { margin:0 0 16px; color:#ddd; font-size:16px; }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; }
+  button { font:500 16px/1.2 var(--sans); border-radius:8px; padding:12px 18px; cursor:pointer; border:1px solid var(--dark); background:var(--dark); color:#fff; }
+  button:hover { background:#000; }
+  button:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+  .stop button { background:#fff; color:var(--ink); border-color:#fff; }
+  .stop button:hover { background:#e9e9e6; }
+  .stop button small, button small { display:block; font-weight:300; font-size:13px; margin-top:3px; opacity:.8; }
+  button.ghost { background:transparent; color:var(--ink); border-color:#cfcfcb; }
+  button.ghost:hover { background:var(--fill); }
+  .stop details { margin-top:16px; font-size:14px; color:#ccc; }
+  .stop summary { cursor:pointer; }
+  pre.preview { white-space:pre-wrap; background:#222; color:#e8e8e8; border-radius:8px; padding:14px; font:13px/1.5 ui-monospace, Menlo, Consolas, monospace; max-height:340px; overflow:auto; margin:10px 0 0; }
+
+  table.score { width:100%; border-collapse:collapse; font-size:16px; margin:4px 0 10px; }
+  table.score th { text-align:left; font:500 13px/1.3 var(--sans); letter-spacing:.5px; text-transform:uppercase; color:var(--muted); padding:0 6px 8px; }
+  table.score td { padding:5px 6px; vertical-align:middle; }
+  table.score td:first-child { width:28px; font-weight:600; color:var(--muted); }
+  table.score select { padding:8px; min-width:0; }
+  table.score th:nth-child(3), table.score th:nth-child(4) { width:112px; }
+  .total td { border-top:1px solid var(--rule); font-weight:500; padding-top:10px; }
+  .scale { font-size:14px; color:var(--muted); margin:0 0 14px; }
+
+  .toolbar { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin:34px 0 0; padding-top:20px; border-top:1px solid #dcdcd8; font-size:14px; color:var(--muted); }
+  .saved { font-size:14px; color:var(--muted); }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(140%); background:var(--dark); color:#fff; padding:14px 20px; border-radius:10px; font-size:16px; box-shadow:0 8px 30px rgba(0,0,0,.2); transition:transform .25s ease, opacity .25s ease; max-width:min(92vw,520px); text-align:center; z-index:10; opacity:0; visibility:hidden; }
+  .toast.show { transform:translateX(-50%) translateY(0); opacity:1; visibility:visible; }
+  footer { margin-top:26px; font-size:13px; color:var(--soft); text-align:center; }
+
+  @media (max-width:620px) {
+    body { font-size:17px; } h1 { font-size:28px; }
+    .wrap { padding:18px 12px 70px; }
+    section.part { padding:22px 18px 18px; border-radius:12px; }
+    .when { margin-left:0; }
+    .row2 { grid-template-columns:1fr; }
+    .hmi { grid-template-columns:1fr auto; } .hmi select { grid-column:1 / -1; width:100%; }
+    .stop { padding:22px 18px; }
+    .btns button { flex:1 1 100%; }
+    table.score th:nth-child(3), table.score th:nth-child(4) { width:64px; font-size:11px; }
+    table.score td { padding:4px 3px; } table.score td:first-child { width:16px; }
+    table.score select { padding:8px 4px; }
+  }
+  @media print {
+    body { background:#fff; font-size:13px; } .wrap { max-width:none; padding:0; }
+    .privacy, .path, .stop, .toolbar, .toast, button, footer { display:none !important; }
+    section.part { box-shadow:none; border:1px solid #ccc; break-inside:avoid; margin:10px 0; padding:14px 16px; }
+    input[type=text], textarea, select { background:#fff; border:1px solid #bbb; }
+  }
+  @media (prefers-reduced-motion:reduce) { .toast { transition:none; } }
+</style>
+</head>
+<body class="bolder">
+<div class="band" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+
+<header class="top">
+  <div class="topline"><p class="eyebrow">FourSight U · AI Discovery Sprint</p><button type="button" class="ghost bold-toggle" id="boldtoggle" aria-pressed="false"><b aria-hidden="true">Aa</b> Bolder text</button></div>
+  <h1>My Sprint worksheet</h1>
+  <p class="lede">Type straight into the boxes as we go. Rough notes are exactly right. We follow FourSight's four stages, Clarify, Ideate, Develop and Implement, and in each one we stretch out first, then choose. When we reach the dark box, one button copies everything for your AI.</p>
+  <div class="privacy" role="note"><span aria-hidden="true">🔒</span><span><b>Everything you type stays in this browser.</b> Nothing is sent anywhere until you press a Copy button and paste it yourself. Leave out confidential, personal and client details; use made-up examples instead.</span></div>
+  <ul class="path" aria-label="Sections">
+    <li><a href="#p1">Get ready</a></li><li class="s-c"><a href="#p2">Clarify</a></li>
+    <li class="s-i"><a href="#p5">Ideate</a></li><li><a href="#send">Send to AI</a></li>
+    <li class="s-d"><a href="#p6">Develop</a></li><li class="s-m"><a href="#p9">Implement</a></li>
+  </ul>
+</header>
+
+<main id="sheet">
+
+<section class="part" id="p1" data-ai data-title="My AI setup" style="--c:#555">
+  <h2><span class="num">1</span>My AI setup <span class="stage">Get ready</span></h2>
+  <p class="when">At the start · 5 minutes</p>
+  <div class="row2">
+    <div class="q"><label for="tool">AI tool</label>
+      <select id="tool" name="tool" data-label="AI tool">
+        <option value="">Choose…</option><option>ChatGPT</option><option>Claude</option><option>Gemini</option><option>Microsoft Copilot</option><option>Other</option>
+      </select></div>
+    <div class="q"><span class="lab" id="plan-l">Plan</span>
+      <div class="chips" role="radiogroup" aria-labelledby="plan-l">
+        <label><input type="radio" name="plan" value="Free" data-label="Plan"> Free</label>
+        <label><input type="radio" name="plan" value="Paid" data-label="Plan"> Paid</label>
+      </div></div>
+  </div>
+  <div class="q"><label for="model">Model, as your app shows it</label>
+    <span class="hint">Usually in a menu at the top of the chat. "Not sure" is a fine answer.</span>
+    <input type="text" id="model" name="model" data-label="Model" placeholder="For example: the name shown in the model menu"></div>
+  <label class="check"><input type="checkbox" name="training" data-label="Training on my chats turned off" data-yes="Yes" data-no="Not yet"> I've turned off the setting that lets my chats train the model</label>
+  <ul class="settings">
+    <li><b>ChatGPT:</b> Settings → Data controls → "Improve the model for everyone" (on by default, free and paid)</li>
+    <li><b>Claude:</b> Settings → Privacy → "Model Improvement"</li>
+    <li><b>Gemini:</b> Gemini Apps Activity → "Chat content" (a temporary chat isn't used for training either)</li>
+    <li><b>Claude free plan:</b> also switch on Settings → "Create and edit files", so it can build things you can see</li>
+  </ul>
+  <label class="check" style="margin-top:12px"><input type="checkbox" name="nosensitive" data-label="I'll keep confidential, personal and client details out" data-yes="Yes" data-no="Not yet"> I'll keep confidential, personal and client details out, even with that setting off</label>
+</section>
+
+<section class="part" id="p2" data-ai data-title="Clarify: goal" style="--c:var(--blue)">
+  <h2><span class="num">2</span>Goal <span class="stage">Clarify</span></h2>
+  <p class="when">Clarify · 2 minutes</p>
+  <div class="q"><label for="goal">It would be great if… <span class="mode">Goal choice</span></label>
+    <span class="hint">Keep this one, tweak it, or write your own.</span>
+    <textarea id="goal" name="goal" data-label="Goal" data-default="It would be great to use AI to help me address a tedious task or pain point in my workday."></textarea></div>
+</section>
+
+<section class="part" id="p3" data-ai data-title="Clarify: data" style="--c:var(--blue)">
+  <h2><span class="num">3</span>Data <span class="stage">Clarify</span></h2>
+  <p class="when">Clarify · 8 minutes · gather what you know, then pick what stands out</p>
+  <div class="q"><label for="moment">The moment <span class="mode">Diverge</span></label>
+    <span class="hint">Something in your work that felt slow, tedious, confusing or harder than it needs to be. What were you doing? What stood out?</span>
+    <textarea id="moment" name="moment" data-label="The moment"></textarea></div>
+  <p class="hint" style="margin:-6px 0 18px">Quick check: do I care about this? Can I influence it? Would new thinking help? If any answer is no, pick another moment.</p>
+  <div class="q"><label for="now">What's happening now?</label><textarea id="now" name="now" data-label="What's happening now"></textarea></div>
+  <div class="q"><label for="know">What do I already know about it?</label><textarea id="know" name="know" data-label="What I already know"></textarea></div>
+  <div class="row2">
+    <div class="q"><label for="who">Who or what is involved?</label><textarea id="who" name="who" data-label="Who or what is involved"></textarea></div>
+    <div class="q"><label for="tried">What have I already tried?</label><textarea id="tried" name="tried" data-label="What I've tried"></textarea></div>
+  </div>
+  <div class="q"><label for="different">What would I like to be different?</label><textarea id="different" name="different" data-label="What I'd like to be different"></textarea></div>
+  <div class="given" data-given data-label="What AI chat tools can build (checked by FourSight on 9 December 2026; my tool may differ)">
+    <div class="lab">What AI chat tools can build <span class="tag">Filled in for you</span></div>
+    <ul>
+      <li>All three can build something you can see and click right in the chat. ChatGPT and Gemini call it Canvas; Claude calls it an artifact. Free plans included.</li>
+      <li>Longer research tasks: a little on ChatGPT free; Claude needs a paid plan; Gemini free has it, but it can be unavailable when busy.</li>
+      <li>Agents that keep working in the background: paid plans only on ChatGPT ("Work") and Claude ("Cowork"); limited on Gemini, and US only.</li>
+      <li>Making images: ChatGPT and Gemini, with limits on free plans.</li>
+      <li>Free plans have usage limits that reset every few hours. Hitting one is useful to know, not a failure.</li>
+      <li>For anything not listed here, ask the AI to show you, not tell you.</li>
+    </ul>
+  </div>
+  <div class="q"><label for="standout">What stands out most? <span class="mode">Converge</span></label>
+    <span class="hint">Which piece of what you gathered, if it changed, would matter most?</span>
+    <textarea id="standout" name="standout" data-label="What stands out most"></textarea></div>
+</section>
+
+<section class="part" id="p4" data-ai data-title="Clarify: challenge" style="--c:var(--blue)">
+  <h2><span class="num">4</span>Challenge <span class="stage">Clarify</span></h2>
+  <p class="when">Clarify · 5 minutes · turn the data into questions, then choose one</p>
+  <div class="given" data-given data-label="Challenges every prototype faces">
+    <div class="lab">Challenges every prototype faces <span class="tag">Filled in for you</span></div>
+    <ul>
+      <li>How might someone understand what this is within ten seconds?</li>
+      <li>How might it be useful the very first time someone uses it?</li>
+      <li>How might it work using only information I can safely share?</li>
+      <li>How might I tell whether it's working?</li>
+      <li>How might it feel good to use: simple, clear and a little delightful?</li>
+    </ul>
+  </div>
+  <div class="q"><span class="lab">My challenges <span class="mode">Diverge</span></span>
+    <span class="hint">Look back at what stood out and write as many as you can. Change the starter on the left if another fits better. Then star the one that would matter most if it changed <span class="mode">Converge</span></span>
+    <div class="hmi" data-row="1"><select name="stem1" aria-label="Question starter 1"><option selected>How might I…</option><option>How to…</option><option>In what ways might I…</option><option>What might be all the ways to…</option><option>What might I do to…</option></select><input type="text" name="hmi1" aria-label="Challenge 1" data-hmi="1"><label class="pick" title="Star this challenge"><input type="radio" name="star" value="1" aria-label="Star challenge 1"><span class="off" aria-hidden="true">☆</span><span class="on" aria-hidden="true">★</span></label></div>
+    <div class="hmi" data-row="2"><select name="stem2" aria-label="Question starter 2"><option selected>How might I…</option><option>How to…</option><option>In what ways might I…</option><option>What might be all the ways to…</option><option>What might I do to…</option></select><input type="text" name="hmi2" aria-label="Challenge 2" data-hmi="2"><label class="pick" title="Star this challenge"><input type="radio" name="star" value="2" aria-label="Star challenge 2"><span class="off" aria-hidden="true">☆</span><span class="on" aria-hidden="true">★</span></label></div>
+    <div class="hmi" data-row="3"><select name="stem3" aria-label="Question starter 3"><option selected>How might I…</option><option>How to…</option><option>In what ways might I…</option><option>What might be all the ways to…</option><option>What might I do to…</option></select><input type="text" name="hmi3" aria-label="Challenge 3" data-hmi="3"><label class="pick" title="Star this challenge"><input type="radio" name="star" value="3" aria-label="Star challenge 3"><span class="off" aria-hidden="true">☆</span><span class="on" aria-hidden="true">★</span></label></div>
+    <div class="hmi" data-row="4"><select name="stem4" aria-label="Question starter 4"><option selected>How might I…</option><option>How to…</option><option>In what ways might I…</option><option>What might be all the ways to…</option><option>What might I do to…</option></select><input type="text" name="hmi4" aria-label="Challenge 4" data-hmi="4"><label class="pick" title="Star this challenge"><input type="radio" name="star" value="4" aria-label="Star challenge 4"><span class="off" aria-hidden="true">☆</span><span class="on" aria-hidden="true">★</span></label></div>
+    <div class="hmi" data-row="5"><select name="stem5" aria-label="Question starter 5"><option selected>How might I…</option><option>How to…</option><option>In what ways might I…</option><option>What might be all the ways to…</option><option>What might I do to…</option></select><input type="text" name="hmi5" aria-label="Challenge 5" data-hmi="5"><label class="pick" title="Star this challenge"><input type="radio" name="star" value="5" aria-label="Star challenge 5"><span class="off" aria-hidden="true">☆</span><span class="on" aria-hidden="true">★</span></label></div>
+    <div class="hmi" data-row="6" hidden><select name="stem6" aria-label="Question starter 6"><option selected>How might I…</option><option>How to…</option><option>In what ways might I…</option><option>What might be all the ways to…</option><option>What might I do to…</option></select><input type="text" name="hmi6" aria-label="Challenge 6" data-hmi="6"><label class="pick" title="Star this challenge"><input type="radio" name="star" value="6" aria-label="Star challenge 6"><span class="off" aria-hidden="true">☆</span><span class="on" aria-hidden="true">★</span></label></div>
+    <div class="hmi" data-row="7" hidden><select name="stem7" aria-label="Question starter 7"><option selected>How might I…</option><option>How to…</option><option>In what ways might I…</option><option>What might be all the ways to…</option><option>What might I do to…</option></select><input type="text" name="hmi7" aria-label="Challenge 7" data-hmi="7"><label class="pick" title="Star this challenge"><input type="radio" name="star" value="7" aria-label="Star challenge 7"><span class="off" aria-hidden="true">☆</span><span class="on" aria-hidden="true">★</span></label></div>
+    <div class="hmi" data-row="8" hidden><select name="stem8" aria-label="Question starter 8"><option selected>How might I…</option><option>How to…</option><option>In what ways might I…</option><option>What might be all the ways to…</option><option>What might I do to…</option></select><input type="text" name="hmi8" aria-label="Challenge 8" data-hmi="8"><label class="pick" title="Star this challenge"><input type="radio" name="star" value="8" aria-label="Star challenge 8"><span class="off" aria-hidden="true">☆</span><span class="on" aria-hidden="true">★</span></label></div>
+    <div class="hmi" data-row="9" hidden><select name="stem9" aria-label="Question starter 9"><option selected>How might I…</option><option>How to…</option><option>In what ways might I…</option><option>What might be all the ways to…</option><option>What might I do to…</option></select><input type="text" name="hmi9" aria-label="Challenge 9" data-hmi="9"><label class="pick" title="Star this challenge"><input type="radio" name="star" value="9" aria-label="Star challenge 9"><span class="off" aria-hidden="true">☆</span><span class="on" aria-hidden="true">★</span></label></div>
+    <div class="hmi" data-row="10" hidden><select name="stem10" aria-label="Question starter 10"><option selected>How might I…</option><option>How to…</option><option>In what ways might I…</option><option>What might be all the ways to…</option><option>What might I do to…</option></select><input type="text" name="hmi10" aria-label="Challenge 10" data-hmi="10"><label class="pick" title="Star this challenge"><input type="radio" name="star" value="10" aria-label="Star challenge 10"><span class="off" aria-hidden="true">☆</span><span class="on" aria-hidden="true">★</span></label></div>
+    <button type="button" class="ghost add" id="addhmi">+ Add another</button>
+  </div>
+</section>
+
+<section class="part" id="p5" data-ai data-title="Ideate" style="--c:var(--orange)">
+  <h2><span class="num">5</span>Ideas <span class="stage">Ideate</span></h2>
+  <p class="when">Ideate · 10 minutes · on your starred challenge</p>
+  <div class="q"><label for="ideas">Ideas <span class="mode">Diverge</span></label>
+    <span class="hint">As many as you can, one per line. Quantity first; no judging yet. Then add your partner's.</span>
+    <textarea id="ideas" name="ideas" class="tall" data-label="Ideas" data-lines></textarea></div>
+  <div class="q"><label for="direction">My breakthrough idea <span class="mode">Converge</span></label>
+    <span class="hint">Pick the idea you want to take forward, or combine a few. Just the idea for now; you'll work out how to prototype it with your AI.</span>
+    <textarea id="direction" name="direction" data-label="My breakthrough idea"></textarea></div>
+  <div class="q"><label for="hone">Hone it</label>
+    <span class="hint">A line or two to sharpen it: who is it for, and what must it do well?</span>
+    <textarea id="hone" name="hone" data-label="Honing the idea"></textarea></div>
+</section>
+
+<div class="stop" id="send">
+  <h2>Send it to your AI</h2>
+  <p>Each button copies your Clarify and Ideate work plus the right instructions. Open a <b>new chat</b>, paste, and send. Start the snapshot first, leave it running, then start the consult in a second new chat.</p>
+  <div class="btns">
+    <button type="button" data-copy="A">Copy for the snapshot<small>A · build your best version now</small></button>
+    <button type="button" data-copy="B">Copy for the consult<small>B · show me what you can do</small></button>
+  </div>
+  <details><summary>See exactly what gets copied</summary><pre class="preview" id="preview"></pre></details>
+</div>
+
+<section class="part" id="p6" style="--c:var(--green)">
+  <h2><span class="num">6</span>Build the plan <span class="stage">Develop</span></h2>
+  <p class="when">Develop · when you and your AI consultant agree on a way to build it</p>
+  <div class="q"><label for="buildplan">The build plan we agreed</label>
+    <span class="hint">Paste the plan from your consult chat, or describe it in a few lines.</span>
+    <textarea id="buildplan" name="buildplan" class="tall"></textarea></div>
+  <div class="btns"><button type="button" data-copy="C">Copy for the build<small>C · paste into a third new chat</small></button></div>
+</section>
+
+<section class="part" id="p7" style="--c:var(--green)">
+  <h2><span class="num">7</span>My target <span class="stage">Develop</span></h2>
+  <p class="when">Develop · write this while the AI works, before you look</p>
+  <p class="scale">Up to three things you can score today, plus one thing that must not happen. Ideas to borrow: accurate, complete, easy to use, quick, consistent, delightful. Score each version 0 (missed), 1 (partly) or 2 (hit).</p>
+  <table class="score">
+    <thead><tr><th></th><th>Criterion</th><th>Snapshot A</th><th>Build C</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><input type="text" name="crit1" aria-label="Criterion 1"></td><td><select name="a1" aria-label="Snapshot score, criterion 1"><option value="">–</option><option>0</option><option>1</option><option>2</option></select></td><td><select name="c1" aria-label="Build score, criterion 1"><option value="">–</option><option>0</option><option>1</option><option>2</option></select></td></tr>
+      <tr><td>2</td><td><input type="text" name="crit2" aria-label="Criterion 2"></td><td><select name="a2" aria-label="Snapshot score, criterion 2"><option value="">–</option><option>0</option><option>1</option><option>2</option></select></td><td><select name="c2" aria-label="Build score, criterion 2"><option value="">–</option><option>0</option><option>1</option><option>2</option></select></td></tr>
+      <tr><td>3</td><td><input type="text" name="crit3" aria-label="Criterion 3"></td><td><select name="a3" aria-label="Snapshot score, criterion 3"><option value="">–</option><option>0</option><option>1</option><option>2</option></select></td><td><select name="c3" aria-label="Build score, criterion 3"><option value="">–</option><option>0</option><option>1</option><option>2</option></select></td></tr>
+      <tr><td>!</td><td><input type="text" name="guard" aria-label="Must not happen" placeholder="Must not happen…"></td><td><select name="ga" aria-label="Snapshot guardrail"><option value="">–</option><option>held</option><option>broke</option></select></td><td><select name="gc" aria-label="Build guardrail"><option value="">–</option><option>held</option><option>broke</option></select></td></tr>
+      <tr class="total"><td></td><td>Score</td><td id="totA">–</td><td id="totC">–</td></tr>
+    </tbody>
+  </table>
+  <div class="q"><label for="noticed">What I noticed</label><textarea id="noticed" name="noticed"></textarea></div>
+</section>
+
+<section class="part" id="p8" style="--c:var(--green)">
+  <h2><span class="num">8</span>One revision <span class="stage">Develop</span></h2>
+  <p class="when">Develop · send it, then don't look until later</p>
+  <div class="q"><span class="lab" id="chg-l">What I'm changing</span>
+    <div class="chips" role="radiogroup" aria-labelledby="chg-l">
+      <label><input type="radio" name="change" value="Missing context"> Missing context</label>
+      <label><input type="radio" name="change" value="Clearer instructions"> Clearer instructions</label>
+      <label><input type="radio" name="change" value="A constraint"> A constraint</label>
+      <label><input type="radio" name="change" value="The idea itself"> The idea itself</label>
+    </div></div>
+  <div class="q"><label for="revised">My revised instructions</label><textarea id="revised" name="revised" class="tall"></textarea></div>
+  <div class="btns"><button type="button" data-copy="R">Copy worksheet + revision<small>paste into a new chat, send, and close the tab</small></button></div>
+</section>
+
+<section class="part" id="p9" style="--c:var(--pink)">
+  <h2><span class="num">9</span>Try it for real <span class="stage">Implement</span></h2>
+  <p class="when">Implement · the next few days</p>
+  <div class="row2">
+    <div class="q"><label for="try">What I'll try <span class="mode">Action plan</span></label><textarea id="try" name="try"></textarea></div>
+    <div class="q"><label for="where">Where it fits in my day</label><textarea id="where" name="where"></textarea></div>
+    <div class="q"><label for="compare">What I'll compare it with</label><textarea id="compare" name="compare"></textarea></div>
+    <div class="q"><label for="watch">What I'll watch for</label><textarea id="watch" name="watch"></textarea></div>
+  </div>
+  <div class="q"><label for="stop">When I'll stop or ask for help</label><input type="text" id="stop" name="stop"></div>
+  <div class="q"><label for="h24">My 24-hour commitment <span class="mode">Converge</span></label>
+    <span class="hint">One small thing I'll do by this time tomorrow.</span>
+    <input type="text" id="h24" name="h24"></div>
+</section>
+
+<section class="part" id="p10" style="--c:var(--pink)">
+  <h2><span class="num">10</span>Show and tell <span class="stage">Implement</span></h2>
+  <p class="when">Optional · only what you're comfortable sharing</p>
+  <p style="margin:0">Add one slide to the shared gallery: a screenshot, a share link if your tool makes one, and one line on what it is. The link will be in the chat.</p>
+</section>
+
+</main>
+
+<div class="toolbar">
+  <span class="saved" id="saved" aria-live="polite">Saved in this browser.</span>
+  <div class="btns">
+    <button type="button" class="ghost" id="print">Print or save as PDF</button>
+    <button type="button" class="ghost" id="example">Show an example</button>
+    <button type="button" class="ghost" id="clear">Start over</button>
+  </div>
+</div>
+<footer>FourSight® · Think twice, prompt once.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const KEY = 'fs-sprint-worksheet-v1';
+  const sheet = document.getElementById('sheet');
+  const fields = () => [...document.querySelectorAll('input[name], textarea[name], select[name]')];
+
+  const PROMPTS = {
+    A: `Above is my worksheet from a creative problem-solving session. Please build the best working prototype of my breakthrough idea that you can, right now, in this chat.
+
+- Don't ask me any questions. Make reasonable assumptions, and list them at the end in a few short bullets.
+- Only do what you can without asking my permission. Don't connect to my accounts, files, email or other apps.
+- Small and working beats big and broken. This is a quick prototype, not a finished product.
+- If you can make something I can see or click right here, such as a web page, an interactive visual or a small tool, do that. Otherwise give me the clearest working version you can.
+- Finish with two lines: what this version does, and what it leaves out.`,
+    B: `Above is my worksheet from a creative problem-solving session. Please act as my technical consultant for a quick prototype. The ideas are mine. Your job is to show me what you can do, so I can choose how to build it.
+
+1. Introduce yourself in two sentences: which AI and model you are, if you know. If you're not sure, say so.
+2. Run a quick capability check. For each item below, make a tiny, cute example right here, a few seconds' worth, about my topic where it fits. Then label it "Shown" (you just did it here), "Not sure", or "Can't do here". Don't describe anything you can't show, and never guess.
+   - a web page or interactive visual I can see and click in this chat
+   - a small chart or table from made-up sample data
+   - running code or doing a calculation
+   - searching the web (one fact, with its source)
+   - making an image
+   - reading a file I upload (only say whether you could; don't ask me for one)
+   - a longer research task, or an agent that keeps working in the background while I do other things (only say whether it's available to me right now, and how I'd start it)
+   - anything else you can do here that would help prototype this
+3. Then give me two to four ways we could prototype my breakthrough idea, using only what you showed works. For each: what I'd get, roughly how long it takes, and one risk. Don't add new ideas or change my idea. If part of my worksheet can't be built here, say so plainly.
+4. Ask which way I want, then help me turn it into a short build plan. Keep your answers short.`,
+    C: `Above is my worksheet, and below it is the build plan I chose with my AI consultant. Please build it now, in this chat. Don't ask me any questions. Make reasonable assumptions and list them at the end. Only do what you can without asking my permission. Small and working beats big and broken. Finish with two lines: what this version does, and what it leaves out.`,
+    R: `Above is my worksheet from a creative problem-solving session. Please build a working prototype of my breakthrough idea, following my revised instructions below. Don't ask me any questions; make reasonable assumptions and list them at the end. Only do what you can without asking my permission. Small and working beats big and broken.`
+  };
+
+  const EXAMPLE = {
+    tool:'Claude', plan:'Paid', model:'Not sure', training:true, nosensitive:true,
+    moment:"I had a great interview with a new client about the session they want. Two days later the details were already fading, and by the session a week later I couldn't remember everything they said. My notes template helps, but a recording or transcript is too long to be useful.",
+    goal:'It would be great if every client interview were an excellent first experience of FourSight for the client, and set me up to run a really successful session.',
+    standout:'The details fade within days, and a transcript is too long to use, so what I need is a short, structured record the client and I both recognize.',
+    now:'I run a client interview, take notes in a spreadsheet template, and plan the session later from memory and notes.',
+    know:'A good interview covers the client\'s goals, clarifying what they really mean, a draft agenda ("we\'ll do this, then this, to meet those goals"), a pause to think, and then customizing: how to open, how to close, what to highlight.',
+    who:'Me as facilitator, the client as the session\'s team leader, and later the session\'s participants.',
+    tried:'A spreadsheet template (helps). Recording the call (a transcript is too long to use).',
+    different:'A visual page that walks the client through the interview as we talk, captures what they say, and ends as a two- or three-page brief: their goals, what matters most, what to avoid, and what to really emphasize. Sample client for the prototype (made up): a regional library network planning a half-day session with 20 branch managers on making their branches more welcoming to teenagers.',
+    hmi1:'make the client interview feel like the client\'s first FourSight experience?',
+    hmi2:'capture what the client says without a transcript nobody reads?',
+    hmi3:'turn the interview into a session plan the client recognizes as theirs?', star:'3',
+    stem4:'How to…', hmi4:'keep the details from fading before the session',
+    stem5:'What might be all the ways to…', hmi5:'share what I heard with the client so they trust the plan?',
+    ideas:'One visual page with the interview\'s stages laid out as a path, filled in as we talk\nGoals, data, challenges and ideas as sections the client can see and react to\nA draft agenda built from blocks I can drag and reorder live\nA calm, attractive style instead of boxes and arrows\nLater: an AI listening in that drops what it hears into the right section',
+    direction:'One visual, interactive page I use during the client interview: it walks the client through their goals, what we know, the challenges and a draft agenda, and I can add and rearrange items live as they talk.',
+    hone:'For me and the client, during a one-hour interview. It must be calm and attractive rather than boxes and arrows, quick to change live, and easy to share with the client afterward. Use the made-up library client as sample content.'
+  };
+
+  // ---------- save and restore ----------
+  function read() {
+    const d = {};
+    for (const el of fields()) {
+      if (el.type === 'radio') { if (el.checked) d[el.name] = el.value; }
+      else if (el.type === 'checkbox') d[el.name] = el.checked;
+      else d[el.name] = el.value;
+    }
+    return d;
+  }
+  function write(d) {
+    for (const el of fields()) {
+      const v = d[el.name];
+      if (el.type === 'radio') el.checked = v !== undefined && el.value === String(v);
+      else if (el.type === 'checkbox') el.checked = !!v;
+      else if (el.tagName === 'SELECT' && v === undefined) el.selectedIndex = 0;
+      else el.value = v ?? '';
+    }
+    update();
+  }
+  let t;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(read())); } catch (e) {}
+    const s = document.getElementById('saved'); s.textContent = 'Saving…';
+    clearTimeout(t); t = setTimeout(() => s.textContent = 'Saved in this browser.', 500);
+  }
+  function defaults() { document.querySelectorAll('[data-default]').forEach(el => { if (!el.value.trim()) el.value = el.dataset.default; }); }
+  try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) write(d); } catch (e) {}
+  defaults();
+
+  // ---------- the machine-readable version ----------
+  function val(el) {
+    if (el.type === 'checkbox') return el.checked ? (el.dataset.yes || 'Yes') : (el.dataset.no || 'No');
+    return (el.value || '').trim();
+  }
+  function worksheetText() {
+    const d = read();
+    const out = ['# My AI Discovery Sprint worksheet', ''];
+    for (const sec of sheet.querySelectorAll('section[data-ai]')) {
+      const lines = [];
+      const seen = new Set();
+      for (const el of sec.querySelectorAll('[data-label], [data-given], [data-hmi]')) {
+        if (el.matches('[data-given]')) {
+          lines.push(`${el.dataset.label}:`);
+          el.querySelectorAll('li').forEach(li => lines.push(`- ${li.textContent.trim()}`));
+          continue;
+        }
+        if (el.matches('[data-hmi]')) {
+          const v = el.value.trim(); if (!v) continue;
+          if (!seen.has('hmi')) { lines.push('My challenges:'); seen.add('hmi'); }
+          const st = (d['stem' + el.dataset.hmi] || 'How might I…').replace('…', '');
+          lines.push(`- ${st} ${v}${d.star === el.dataset.hmi ? '  (my chosen challenge)' : ''}`);
+          continue;
+        }
+        if (el.type === 'radio') { if (seen.has(el.name)) continue; seen.add(el.name); if (d[el.name]) lines.push(`${el.dataset.label}: ${d[el.name]}`); continue; }
+        const v = val(el); if (!v) continue;
+        if (el.hasAttribute('data-lines')) { lines.push(`${el.dataset.label}:`); v.split(/\n+/).forEach(x => x.trim() && lines.push(`- ${x.trim()}`)); }
+        else if (v.includes('\n')) lines.push(`${el.dataset.label}:\n${v}`);
+        else lines.push(`${el.dataset.label}: ${v}`);
+      }
+      out.push(`## ${sec.dataset.title}`, ...lines, '');
+    }
+    return out.join('\n').trim();
+  }
+  function payload(kind) {
+    let s = worksheetText() + '\n\n---\n\n' + PROMPTS[kind];
+    if (kind === 'C') s += '\n\n## Build plan\n' + (document.getElementById('buildplan').value.trim() || '[no plan pasted yet]');
+    if (kind === 'R') s += '\n\n## My revised instructions\n' + (read().change ? `What I changed: ${read().change}\n` : '') + (document.getElementById('revised').value.trim() || '[no revision written yet]');
+    return s;
+  }
+
+  // ---------- copy ----------
+  const toast = document.getElementById('toast');
+  function say(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove('show'), 3200); }
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {}
+      ta.remove(); return ok;
+    }
+  }
+  const NAMES = { A:'the snapshot', B:'the consult', C:'the build', R:'your revision' };
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const k = b.dataset.copy;
+    if (!document.getElementById('direction').value.trim() && (k === 'A' || k === 'B')) say('Tip: fill in "My breakthrough idea" first. Copied anyway.');
+    const ok = await copy(payload(k));
+    if (!document.getElementById('direction').value.trim() && (k === 'A' || k === 'B')) return;
+    say(ok ? `Copied for ${NAMES[k]}. Open a new chat in your AI, paste, and send.` : 'Your browser blocked copying. Open "See exactly what gets copied" and copy it by hand.');
+  }));
+
+  // ---------- scores, preview ----------
+  function total(p) {
+    const vals = [1,2,3].map(i => document.querySelector(`[name=${p}${i}]`).value).filter(v => v !== '');
+    if (!vals.length) return '–';
+    const g = document.querySelector(`[name=g${p}]`).value;
+    return `${vals.reduce((s, v) => s + +v, 0)} of ${vals.length * 2}` + (g ? `, guardrail ${g}` : '');
+  }
+  function rowsShow() {
+    const rows = [...document.querySelectorAll('.hmi[data-row]')];
+    rows.forEach(r => { const n = +r.dataset.row; if (n <= 5 || r.querySelector('input[type=text]').value.trim()) r.hidden = false; });
+    document.getElementById('addhmi').hidden = rows.every(r => !r.hidden);
+  }
+  document.getElementById('addhmi').onclick = () => {
+    const next = document.querySelector('.hmi[data-row][hidden]');
+    if (next) { next.hidden = false; next.querySelector('input[type=text]').focus(); }
+    document.getElementById('addhmi').hidden = !document.querySelector('.hmi[data-row][hidden]');
+  };
+  function update() {
+    rowsShow();
+    document.getElementById('totA').textContent = total('a');
+    document.getElementById('totC').textContent = total('c');
+    document.getElementById('preview').textContent = payload('A');
+  }
+  document.addEventListener('input', () => { update(); save(); });
+  document.addEventListener('change', () => { update(); save(); });
+
+  const BOLD = 'fs-sprint-bolder';
+  const bt = document.getElementById('boldtoggle');
+  function setBold(on) { document.body.classList.toggle('bolder', on); bt.setAttribute('aria-pressed', on); try { localStorage.setItem(BOLD, on ? '1' : '0'); } catch (e) {} }
+  let boldPref = null; try { boldPref = localStorage.getItem(BOLD); } catch (e) {}
+  setBold(boldPref !== '0');
+  bt.onclick = () => setBold(!document.body.classList.contains('bolder'));
+  document.getElementById('print').onclick = () => window.print();
+  document.getElementById('example').onclick = () => {
+    const d = read();
+    const has = Object.entries(d).some(([k, v]) => typeof v === 'string' && v.trim() && k !== 'tool' && !k.startsWith('stem') && v !== (document.getElementById(k)?.dataset.default));
+    if (has && !confirm('Replace what you have typed with the example? Your own notes will be lost.')) return;
+    write(EXAMPLE); save(); location.hash = '#p2'; say('Example filled in: a client-interview session builder. Press "Start over" to clear it.');
+  };
+  document.getElementById('clear').onclick = () => {
+    if (!confirm('Clear everything on this worksheet? This can\'t be undone.')) return;
+    write({}); defaults(); update(); try { localStorage.removeItem(KEY); } catch (e) {} say('Cleared.');
+  };
+  update();
+})();
+</script>
+</body>
+</html>
