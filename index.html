@@ -177,7 +177,7 @@
         <label><input type="radio" name="plan" value="Free" data-label="Plan"> Free</label>
         <label><input type="radio" name="plan" value="Paid" data-label="Plan"> Paid</label>
       </div>
-      <span class="hint">No paid plan? Use Gemini's free plan.</span></div>
+      <span class="hint">No paid plan? Use Gemini's free plan, or ChatGPT in a private window without signing in.</span></div>
   </div>
   <div class="q"><label for="model">Model, as your app shows it</label>
     <span class="hint">Usually in a menu at the top of the chat. "Not sure" is a fine answer.</span>
@@ -185,6 +185,7 @@
   <label class="check"><input type="checkbox" name="training" data-label="Training on my chats turned off" data-yes="Yes" data-no="Not yet"> I've turned off the setting that lets my chats train the model</label>
   <ul class="settings">
     <li><b>ChatGPT:</b> Settings → Data controls → "Improve the model for everyone" (on by default, free and paid)</li>
+    <li><b>ChatGPT without signing in:</b> there's no settings menu, so stick to made-up examples</li>
     <li><b>Claude:</b> Settings → Privacy → "Model Improvement"</li>
     <li><b>Gemini:</b> Gemini Apps Activity → "Chat content" (a temporary chat isn't used for training either)</li>
     <li><b>Claude free plan:</b> also switch on Settings → "Create and edit files", so it can build things you can see</li>
@@ -381,10 +382,10 @@
    - running code or doing a calculation
    - searching the web (one fact, with its source)
    - making an image
-   - reading a file I upload (only say whether you could; don't ask me for one)
+   - reading a file I upload (don't ask me for one; say whether it's available to me right now, and label it "Not sure" unless you can tell)
    - a longer research task, or an agent that keeps working in the background while I do other things (only say whether it's available to me right now, and how I'd start it)
    - one more thing you can do here that would help prototype this, only if you can show it now
-3. Then give me two to four ways we could prototype my breakthrough idea, using only what you showed works. For each: what I'd get, roughly how long it takes, and one risk. Don't add new ideas or change my idea. If part of my worksheet can't be built here, say so plainly.
+3. Then give me two to four ways we could prototype my breakthrough idea, using only what you showed works. We have about 15 minutes to build in our session, so size each way to fit. For each: what I'd get, roughly how long it takes, and one risk. Don't add new ideas or change my idea. If part of my worksheet can't be built here, say so plainly.
 4. Ask which way I want, then help me turn it into a short build plan. Keep your answers short.`,
     C: `Above is my worksheet, and below it is the build plan I chose with my AI consultant. Please build it now, in this chat. Don't ask me any questions. Make reasonable assumptions and list them at the end. Only do what you can without asking my permission. Small and working beats big and broken. Finish with two lines: what this version does, and what it leaves out.`,
     R: `Above is my worksheet from a creative problem-solving session. Please build a working prototype of my breakthrough idea, following my revised instructions below. Don't ask me any questions; make reasonable assumptions and list them at the end. Only do what you can without asking my permission. Small and working beats big and broken.`
