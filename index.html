@@ -258,6 +258,9 @@
     <div class="hmi" data-row="10" hidden><select name="stem10" aria-label="Question starter 10"><option selected>How might I…</option><option>How to…</option><option>In what ways might I…</option><option>What might be all the ways to…</option><option>What might I do to…</option></select><input type="text" name="hmi10" aria-label="Challenge 10" data-hmi="10"><label class="pick" title="Star this challenge"><input type="radio" name="star" value="10" aria-label="Star challenge 10"><span class="off" aria-hidden="true">☆</span><span class="on" aria-hidden="true">★</span></label></div>
     <button type="button" class="ghost add" id="addhmi">+ Add another</button>
   </div>
+  <div class="q"><span class="lab">The challenge I'm moving forward with</span>
+    <p class="chosen" id="chosen" aria-live="polite">Star a challenge above and it shows here in full.</p>
+  </div>
 </section>
 
 <section class="part" id="p5" data-ai data-title="Ideate" style="--c:var(--orange)">
@@ -521,8 +524,23 @@
     if (next) { next.hidden = false; next.querySelector('input[type=text]').focus(); }
     document.getElementById('addhmi').hidden = !document.querySelector('.hmi[data-row][hidden]');
   };
+  function chosenShow() {
+    const box = document.getElementById('chosen');
+    const r = document.querySelector('input[name=star]:checked');
+    const n = r && r.value;
+    const text = n ? document.querySelector(`[name=hmi${n}]`).value.trim() : '';
+    if (!text) {
+      box.classList.remove('set');
+      box.textContent = n ? 'The starred challenge is still empty. Type it in above.' : 'Star a challenge above and it shows here in full.';
+      return;
+    }
+    const stem = document.querySelector(`[name=stem${n}]`).value.replace(/…$/, '');
+    box.classList.add('set');
+    box.textContent = `★ ${stem} ${text}`;
+  }
   function update() {
     rowsShow();
+    chosenShow();
     document.getElementById('totA').textContent = total('a');
     document.getElementById('totC').textContent = total('c');
     document.getElementById('preview').textContent = payload('A');
