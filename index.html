@@ -353,6 +353,7 @@
 <div class="toolbar">
   <span class="saved" id="saved" aria-live="polite">Saved in this browser.</span>
   <div class="btns">
+    <button type="button" class="ghost" id="download">Download my copy</button>
     <button type="button" class="ghost" id="print">Print or save as PDF</button>
     <button type="button" class="ghost" id="example">Show an example</button>
     <button type="button" class="ghost" id="clear">Start over</button>
@@ -364,7 +365,11 @@
 
 <script>
 (() => {
-  const KEY = 'fs-sprint-worksheet-v1';
+  // A downloaded copy carries its answers in a ws-seed block, so it opens with them in any browser, offline.
+  const SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  let SEED = null;
+  try { const el = document.getElementById('ws-seed'); if (el) SEED = JSON.parse(el.textContent); } catch (e) {}
+  const KEY = 'fs-sprint-worksheet-v1' + (SEED && SEED.stamp ? ':' + SEED.stamp : '');
   const sheet = document.getElementById('sheet');
   const fields = () => [...document.querySelectorAll('input[name], textarea[name], select[name]')];
 
@@ -445,7 +450,9 @@
     clearTimeout(t); t = setTimeout(() => s.textContent = 'Saved in this browser.', 500);
   }
   function defaults() { document.querySelectorAll('[data-default]').forEach(el => { if (!el.value.trim()) el.value = el.dataset.default; }); }
-  try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) write(d); } catch (e) {}
+  let restored = false;
+  try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { write(d); restored = true; } } catch (e) {}
+  if (!restored && SEED && SEED.data) write(SEED.data);
   defaults();
 
   // ---------- the machine-readable version ----------
@@ -558,6 +565,20 @@
   setBold(boldPref !== '0');
   bt.onclick = () => setBold(!document.body.classList.contains('bolder'));
   document.getElementById('print').onclick = () => window.print();
+  document.getElementById('download').onclick = () => {
+    const now = new Date();
+    const day = now.toISOString().slice(0, 10);
+    const seed = JSON.stringify({ stamp: now.getTime().toString(36), saved: now.toISOString(), data: read() }).replace(/</g, '\\u003c');
+    const cut = SOURCE.indexOf('</head>');
+    const head = SOURCE.slice(0, cut).replace(/<script id="ws-seed"[^>]*>[\s\S]*?<\/script>\s*/, '');
+    const html = head + '<script id="ws-seed" type="application/json">' + seed + '<\/script>\n' + SOURCE.slice(cut);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    a.download = `AI-Discovery-Sprint-worksheet-${day}.html`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    say('Downloaded. Open the file in any browser, even offline. Your answers are in it.');
+  };
   document.getElementById('example').onclick = () => {
     const d = read();
     const has = Object.entries(d).some(([k, v]) => typeof v === 'string' && v.trim() && k !== 'tool' && !k.startsWith('stem') && v !== (document.getElementById(k)?.dataset.default));
